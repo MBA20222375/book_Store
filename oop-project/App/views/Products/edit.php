@@ -1,7 +1,7 @@
 <?php
 
 use Oop\Project\Book;
-  if(!isset($_SESSION['user_id'], $_SESSION['role'])&& $_SESSION['role']==="admin"){
+  if(!isset($_SESSION['user_id'], $_SESSION['role']) || $_SESSION['role'] !== 'admin'){
     header("Location: index.php?page=account");
     die();
   }
