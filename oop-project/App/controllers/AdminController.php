@@ -5,7 +5,12 @@ use Oop\Project\User;
     class AdminController{
         public static function handle(PDO $pdo): void{
 
-            $action = $_GET['action'];
+            if (!isset($_SESSION['user_id'], $_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+                header('Location: index.php?page=account');
+                die();
+            }
+
+            $action = $_GET['action'] ?? '';
             switch($action){
                 case "add":
 
